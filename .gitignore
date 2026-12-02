@@ -1,0 +1,12 @@
+# Local tool state
+.omc/
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.xdv
+cv/profile.png

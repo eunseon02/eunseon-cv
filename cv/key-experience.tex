@@ -1,0 +1,68 @@
+%-------------------------------------------------------------------------------
+%	SECTION TITLE
+%-------------------------------------------------------------------------------
+\cvsection{Key Project Experience}
+
+
+%-------------------------------------------------------------------------------
+%	CONTENT
+%-------------------------------------------------------------------------------
+\begin{cvparagraph}
+% Allow extra stretch so justified lines never overrun the margin
+\emergencystretch=3em
+
+%---------------------------------------------------------
+\textbf{Improving LiDAR-Visual-Inertial Localization in Disaster Environments (M.S. at POSTECH, first-author paper in IEEE Access, Feb. 2025 - Feb. 2026)}\\
+{\color{graytext}[Reduced localization error by 90.7\% under changing illumination]}\\
+In a project for the National Disaster Management Research Institute, I improved a software system that processes camera, LiDAR, and IMU data in real time. The existing system ran reliably in ordinary environments, but when illumination and sensor input quality changed, visual data processing degraded and the error of the whole system grew. In some environments it even performed worse than the previous approach despite using additional data. Instead of simply tuning parameters, I analyzed the pipeline stage by stage, from data input through feature extraction and matching to the final output, and located where performance dropped by comparing the number and distribution of features under each input condition, the output of each module, and the final system error. I then built a benchmark that evaluates combinations of open-source feature extraction and matching modules on identical data and conditions. Each combination was assessed on accuracy, processing time, memory usage, matching success rate, and final system error. The analysis showed that combining XFeat with MNN stayed stable across changing input conditions and was the most computationally efficient. To integrate the selected modules, I adapted data formats and interfaces for compatibility with the existing system and modularized the processing so that the real-time execution cycle was not affected. As a result, error fell by 90.7\% compared with the existing system, and I published the work in IEEE Access as first author.
+
+\medskip
+
+%---------------------------------------------------------
+\textbf{Generative 4D Sparse Convolution Model for Stereo Point Cloud Reconstruction (M.S. at POSTECH, first-author presentation at ICCAS 2025, Nov. 2025)}\\
+{\color{graytext}[Reconstructed occluded and noisy regions using consecutive frames]}\\
+Disparity errors make stereo point clouds sparse and distorted at object boundaries and along the depth direction, which degrades SLAM localization. To fill in regions not observed in a single frame, I designed a generative 4D sparse convolution model that learns spatiotemporal information from consecutive frames. I placed a ZED stereo camera and a ground-truth depth sensor in Isaac Sim and built a data pipeline that automatically generates input and ground-truth point clouds. The model computes only on coordinates that contain points, which let it use spatiotemporal information while reducing computation and memory usage. During training, the model failed to learn the regions that actually needed reconstruction because point clouds are mostly empty space. I traced this to data imbalance rather than to the model itself and changed the training scheme to give larger weights to hard-to-reconstruct regions. The resulting model uses information from consecutive frames to recover occluded and noisy regions that are difficult to reconstruct from a single frame, and I presented the work at ICCAS 2025 as first author.
+
+\medskip
+
+%---------------------------------------------------------
+\textbf{Private Evaluation Dataset for GenZ-LIO (M.S. at POSTECH, co-authored paper accepted to IEEE T-FR, Oct. 2025 - Dec. 2026)}\\
+{\color{graytext}[Built a private evaluation dataset and verified the reliability of its ground truth]}\\
+For the GenZ-LIO study, I took part in building the private evaluation dataset used in the paper. I designed routes whose environmental scale changes as they move between narrow indoor spaces and wide outdoor areas, and calibrated the LiDAR and camera while collecting sensor data along them. I then created ground-truth (GT) maps through RTK-based registration and checked the registration of each driving segment to verify the accuracy of the reference itself, because performance differences between algorithms cannot be trusted if the reference is unstable. The dataset was used to evaluate GenZ-LIO in environments of differing scale and structure and was included in the paper for IEEE Transactions on Field Robotics.
+
+\medskip
+
+%---------------------------------------------------------
+\textbf{LiDAR-Based Object Alignment with a Quadruped Robot (KAIST RaiLab, Jul. 2024 - Jan. 2025)}\\
+{\color{graytext}[Aligned objects from LiDAR observations alone, without absolute coordinates]}\\
+As a researcher at KAIST RaiLab, I studied a reinforcement learning task in which a quadruped robot aligns an object to a target position. The existing policy received the absolute coordinates of the object and target, obtained from external cameras installed in the lab, as explicit inputs, so the robot was hard to control the same way in real environments without such equipment. I therefore studied a policy that makes decisions using only observations from the robot's onboard LiDAR. I designed a perception architecture that embeds LiDAR observations into the reinforcement learning network, voxelizing the LiDAR point cloud and extracting features with sparse convolution. I compared several network architectures on both occupancy prediction accuracy and real object alignment success rate. The first model, trained only on occupancy, showed large errors in the final alignment stage even when its occupancy predictions were correct, so I extended the architecture to also predict where the object lies within a voxel and adjusted the loss function. As a result, the policy achieved alignment performance on par with the existing coordinate-input approach using LiDAR input alone. I carried out the whole research process, from analyzing the limits of the existing approach to perception architecture design, model comparison, performance improvement, and validation.
+
+\medskip
+
+%---------------------------------------------------------
+\textbf{Disaster Response Robot for Rough Terrain (Hanium ICT Mentoring Silver Prize, Defense Robot Competition Robot Company Award, Dec. 2024)}\\
+{\color{graytext}[Integrated 6D pose estimation with driving and manipulation control in a single system]}\\
+With my team, I developed a disaster response robot: a rocker-bogie mobile manipulator that drives over rough terrain, finds a door handle on its own, and opens the door. The team built the hardware and the driving and manipulation control in-house, while I was responsible for camera-based 6D pose estimation of the door handle and LiDAR-based robot localization. The existing model worked only if a person manually segmented the handle region in every frame, so I collected handle data and implemented a ROS2 package that detects the handle with YOLOv8, segments it with SAM, and estimates its 6D pose with FoundationPose, creating an automated pipeline that finds the handle and passes its coordinates without human intervention. Real-time localization kept failing because robot vibration on slopes and stairs distorted the LiDAR data, so rather than sticking with the existing algorithm, I switched to registering live point clouds against a pre-built 3D map. I restructured coordinate frames and interfaces to connect perception and localization results to the manipulation and driving controllers as one system, achieved stable autonomous driving, and won the Silver Prize at the Hanium ICT Mentoring Competition.
+
+\medskip
+
+%---------------------------------------------------------
+\textbf{Monocular Ball and Hole-Cup Localization for a Humanoid Robot (Embedded Software Contest, Honorable Mention, May 2023 - Dec. 2023)}\\
+{\color{graytext}[Achieved distance estimation error below 1 cm with a monocular camera]}\\
+In a five-person team, I entered the Intelligent Humanoid Division of the Embedded Software Contest and estimated the coordinates of the ball and hole cup. We first tried to estimate distance using monocular 3D transformation and the pinhole camera model, but the humanoid's posture was inconsistent, so the camera position was inaccurate and these methods could not be applied. To solve this, I proposed and implemented a method that obtains the coordinates of the ball and hole cup through a perspective transformation between the camera and the ground. I optimized the code to run on a Raspberry Pi 4 and proposed a way to overcome the persistent errors arising from limited sensors and hardware, achieving a distance estimation error below 1 cm.
+
+\medskip
+
+%---------------------------------------------------------
+\textbf{Visual SLAM Research and DeFlow-SLAM Implementation (Student Researcher, KIST Sensor Fusion Lab, Sep. 2023 - Feb. 2024)}\\
+{\color{graytext}[Researched ORB-SLAM and DROID-SLAM and implemented the unreleased DeFlow-SLAM model]}\\
+As a student researcher at the KIST Sensor Fusion Lab, I studied various techniques based on ORB-SLAM and DROID-SLAM and reviewed related papers. I trained and experimented with DROID-SLAM to identify its problems and analyzed papers that improved on them. Among these, I analyzed the architecture of DeFlow-SLAM, implemented the model myself because it had not been released as open source, and, after understanding its internals, set directions for further improvement.
+
+\medskip
+
+%---------------------------------------------------------
+\textbf{BARAM Robotics Club (Academic robotics club at Kwangwoon University, Club Officer in 2023)}\\
+{\color{graytext}[Moved development environments to Docker and ran deep learning and SLAM study groups]}\\
+I built fundamentals in my field through projects every semester, followed by presentations and exhibitions. In my third year I served as a club officer. After running into local setup problems while installing the GTSAM library for a visual SLAM implementation project, I moved all environments to Docker and shared its benefits and effective usage with peers and junior members. In the deep learning and SLAM study groups, I started a blog summarizing introductory deep learning material and checked my understanding through ORB-SLAM code reviews.
+
+\end{cvparagraph}

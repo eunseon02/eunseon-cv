@@ -1,0 +1,135 @@
+%!TEX TS-program = xelatex
+%!TEX encoding = UTF-8 Unicode
+% Awesome CV LaTeX Template for CV/Resume
+%
+% This template has been downloaded from:
+% https://github.com/posquit0/Awesome-CV
+%
+% Author:
+% Claud D. Park <posquit0.bj@gmail.com>
+% http://www.posquit0.com
+%
+% Template license:
+% CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+%
+
+
+%-------------------------------------------------------------------------------
+% CONFIGURATIONS
+%-------------------------------------------------------------------------------
+% A4 paper size by default, use 'letterpaper' for US letter
+\documentclass[11pt, a4paper]{awesome-cv}
+
+% Configure page margins with geometry
+\geometry{left=1.4cm, top=.8cm, right=1.4cm, bottom=1.8cm, footskip=.5cm}
+
+% Specify the location of the included fonts
+\fontdir[fonts/]
+
+% Use Noto Sans CJK KR for header, footer and body text
+\renewcommand{\headerfont}{\fontspec{Noto Sans CJK KR}}
+\renewcommand{\headerfontlight}{\fontspec{Noto Sans CJK KR Light}}
+\renewcommand{\footerfont}{\fontspec{Noto Sans CJK KR}}
+\renewcommand{\bodyfont}{\fontspec{Noto Sans CJK KR}}
+\renewcommand{\bodyfontlight}{\fontspec{Noto Sans CJK KR Light}}
+
+% Widen the location column of honors so long organization names fit on two lines
+\renewenvironment{cvhonors}{%
+  \vspace{\acvSectionContentTopSkip}
+  \vspace{-2mm}
+  \begin{center}
+    \setlength\tabcolsep{0pt}
+    \setlength{\extrarowheight}{0pt}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} C{2.4cm} L{\textwidth - 6.9cm} R{4.5cm}}
+}{%
+    \end{tabular*}
+  \end{center}
+}
+
+% Color for highlights
+% Awesome Colors: awesome-emerald, awesome-skyblue, awesome-red, awesome-pink, awesome-orange
+%                 awesome-nephritis, awesome-concrete, awesome-darknight
+\definecolor{awesome}{HTML}{29ABFF}
+% Uncomment if you would like to specify your own color
+% \definecolor{awesome}{HTML}{CA63A8}
+
+% Colors for text
+% Uncomment if you would like to specify your own color
+% \definecolor{darktext}{HTML}{414141}
+% \definecolor{text}{HTML}{333333}
+% \definecolor{graytext}{HTML}{5D5D5D}
+% \definecolor{lighttext}{HTML}{999999}
+
+% Softer headings: accent-colored section titles and gray skill labels, medium weight instead of bold
+\makeatletter
+\renewcommand*{\sectionstyle}[1]{{\fontsize{16pt}{1em}\fontspec{Noto Sans CJK KR Medium}\color{awesome} #1}}
+\renewcommand*{\skilltypestyle}[1]{{\fontsize{10pt}{1em}\fontspec{Noto Sans CJK KR Medium}\color{graytext} #1}}
+\makeatother
+
+% Set false if you don't want to highlight section with awesome color
+\setbool{acvSectionColorHighlight}{false}
+
+% If you would like to change the social information separator from a pipe (|) to something else
+\renewcommand{\acvHeaderSocialSep}{\enskip\textbar\enskip}
+
+%-------------------------------------------------------------------------------
+%	PERSONAL INFORMATION
+%	Comment any of the lines below if they are not required
+%-------------------------------------------------------------------------------
+% Available options: circle|rectangle,edge/noedge,left/right
+% \photo[rectangle,left]{cv/profile}
+\name{Eunseon}{Choi}
+\position{ROBOTiCS{\enskip\cdotp\enskip}SLAM{\enskip\cdotp\enskip}Vision}
+\address{16 Jungseom-ro, Nam-gu, Pohang, Gyeongsangbuk-do 37761, South Korea}
+
+\email{eunseon1003@gmail.com}
+% \homepage{www.posquit0.com}
+\github{eunseon02}
+\linkedin{eunseon-choi-5b9061310}
+% \gitlab{gitlab-id}
+% \stackoverflow{SO-id}{SO-name}
+% \twitter{@twit}
+% \skype{skype-id}
+% \reddit{reddit-id}
+% \medium{madium-id}
+\googlescholar{IHKiupoAAAAJ}{Google~Scholar}
+% \extrainfo{extra informations}
+
+% \quote{``If you do your best and never give up, you can overcome any difficulty.''}
+
+
+%-------------------------------------------------------------------------------
+\begin{document}
+
+% Print the header with above personal informations
+% Give optional argument to change alignment(C: center, L: left, R: right)
+\makecvheader[C]
+
+% Print the footer with 3 arguments(<left>, <center>, <right>)
+% Leave any of these blank if they are not needed
+\makecvfooter
+  {\today}
+  {Eunseon Choi~~~·~~~Curriculum Vitae}
+  {\thepage}
+
+
+%-------------------------------------------------------------------------------
+%	CV/RESUME CONTENT
+%	Each section is imported separately, open each file in turn to modify content
+%-------------------------------------------------------------------------------
+% \input{cv/summary.tex}
+\input{cv/education.tex}
+\input{cv/experience.tex}
+\input{cv/publications.tex}
+\input{cv/research interest.tex}
+\input{cv/honors.tex}
+% \input{cv/presentation.tex}
+% \input{cv/writing.tex}
+% \input{cv/committees.tex}
+\input{cv/skills.tex}
+\input{cv/key-experience.tex}
+% \input{cv/extracurricular.tex}
+
+
+%-------------------------------------------------------------------------------
+\end{document}
